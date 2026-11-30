@@ -1,4 +1,4 @@
-# Herdr 앱 — `wt` 명령
+# Herdr 앱 — `wt-new` 명령
 
 `HERDR_ENV` 가 없고 `HC_TERMINAL_ID` 가 있을 때 읽는다. 창은 `herdr-app`, 터미널과 에이전트는 herdr-core(`hc`)가 돌린다. worktree 하나가 **space** 하나로 열리고, 터미널 주소(`t1c` 같은 값)가 그 에이전트를 가리키는 핸들이다.
 

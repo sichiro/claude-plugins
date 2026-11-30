@@ -1,4 +1,4 @@
-# herdr TUI — `wt` 명령
+# herdr TUI — `wt-new` 명령
 
 `HERDR_ENV=1` 일 때 읽는다. worktree 하나가 workspace 하나로 열리고, 에이전트 이름이 그 pane 을 가리키는 핸들이다.
 

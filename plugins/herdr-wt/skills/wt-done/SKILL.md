@@ -28,7 +28,7 @@ description: 이슈 작업이 끝나 정리할 때 사용한다. "정리해줘" 
 
 ## 환경
 
-`wt` 와 같은 표로 환경을 판정하고 그 reference 하나만 읽는다 — `HERDR_ENV=1` 이면 `reference/herdr-tui.md`, 아니고 `HC_TERMINAL_ID` 가 있으면 `reference/herdr-app.md`, 둘 다 아니면 4단계를 할 수 없다고 알리고 멈춘다. 아래의 「reference 의 ○○ 절」은 그 파일의 절이다.
+`wt-new` 와 같은 표로 환경을 판정하고 그 reference 하나만 읽는다 — `HERDR_ENV=1` 이면 `reference/herdr-tui.md`, 아니고 `HC_TERMINAL_ID` 가 있으면 `reference/herdr-app.md`, 둘 다 아니면 4단계를 할 수 없다고 알리고 멈춘다. 아래의 「reference 의 ○○ 절」은 그 파일의 절이다.
 
 ## 저장소 지침
 

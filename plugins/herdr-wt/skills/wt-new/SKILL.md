@@ -1,5 +1,5 @@
 ---
-name: wt
+name: wt-new
 description: 이슈 하나 또는 함께 작업할 이슈 묶음의 브랜치·worktree·에이전트를 준비할 때 사용한다. "MGR-135 작업 시작" · "이슈 준비해줘" · "worktree 만들어줘" 지시에 쓴다
 ---
 
