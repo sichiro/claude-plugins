@@ -24,11 +24,11 @@ description: 이슈 작업이 끝나 정리할 때 사용한다. "정리해줘" 
 - 0~2단계는 같다 — 점검·사전 승인·머지·저장소 지침의 마감 절차
 - 0단계의 「내 workspace 의 다른 에이전트」 행은 해당 없음이다 — 닫지 않는다. 3단계도 없다
 - 4단계가 worktree 제거 대신 아래 「4-keep」을 한다. 세션이 끝나지 않고 되돌릴 수 없는 삭제가 없으므로 권한 프롬프트도 남기지 않는다
-- 환경(herdr TUI · Herdr 앱)을 몰라도 진행한다 — reference 는 「내 자리 찾기」 외에는 쓰지 않는다
+- 환경(herdr TUI · Herdr 앱 · Orca)을 몰라도 진행한다 — reference 는 「내 자리 찾기」 외에는 쓰지 않는다
 
 ## 환경
 
-`wt-new` 와 같은 표로 환경을 판정하고 그 reference 하나만 읽는다 — `HERDR_ENV=1` 이면 `reference/herdr-tui.md`, 아니고 `HC_TERMINAL_ID` 가 있으면 `reference/herdr-app.md`, 둘 다 아니면 4단계를 할 수 없다고 알리고 멈춘다. 아래의 「reference 의 ○○ 절」은 그 파일의 절이다.
+`wt-new` 와 같은 표로 환경을 판정하고 그 reference 하나만 읽는다 — `HERDR_ENV=1` 이면 `reference/herdr-tui.md`, 아니고 `HC_TERMINAL_ID` 가 있으면 `reference/herdr-app.md`, 아니고 `ORCA_CLI_COMMAND` 가 있으면 `reference/orca.md`, 셋 다 아니면 4단계를 할 수 없다고 알리고 멈춘다. 아래의 「reference 의 ○○ 절」은 그 파일의 절이다.
 
 ## 저장소 지침
 

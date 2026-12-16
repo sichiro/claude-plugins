@@ -21,7 +21,7 @@ Claude Code 안에서 마켓플레이스를 추가한 뒤 쓸 플러그인을 �
 - `wt-new` — 이슈 식별자를 받아 브랜치명을 짓고, worktree 를 만들고, 그 자리에 에이전트를 띄운다. 준비까지만 하고 프롬프트는 넣지 않는다 — 사용자가 그 에이전트로 직접 작업한다. `--prompt` 를 붙이면 이슈 본문으로 첫 지시를 지어 넣는다. 방향이 정해지지 않은 이슈는 그 전에 한 번 묻는다.
 - `wt-done` — PR 을 머지하고, 저장소 지침의 마감 절차(이슈 닫기·결과 코멘트)를 수행하고, worktree 를 제거한다. 사전 점검 뒤 승인을 한 번만 받고 나머지 단계는 되묻지 않고 끝까지 간다. `--auto`(또는 「특이사항 없다면 바로 정리해줘」처럼 요청에 사전 승인)를 담으면 점검이 전부 정상일 때 그 한 번도 묻지 않는다. `--keep`(또는 「worktree 는 남기고 정리해줘」)이면 worktree 를 지우지 않고 브랜치만 정리해 `origin/<base>` 에서 다시 선다. 마지막 단계는 이 세션을 함께 종료한다.
 
-두 스킬은 herdr 안에서만 동작한다 — herdr TUI(`HERDR_ENV=1`)와 Herdr 앱(`HC_TERMINAL_ID` 가 있음) 둘 다다. 환경마다 명령이 달라 각 스킬의 `reference/herdr-tui.md` · `reference/herdr-app.md` 중 판정된 하나만 읽는다. 둘 다 아니면 그 사실을 알리고 중단한다.
+두 스킬은 herdr TUI(`HERDR_ENV=1`), Herdr 앱(`HC_TERMINAL_ID` 가 있음), Orca(`ORCA_CLI_COMMAND` 가 있음)에서 동작한다. 환경마다 명령이 달라 각 스킬의 `reference/herdr-tui.md` · `reference/herdr-app.md` · `reference/orca.md` 중 판정된 하나만 읽는다. Orca 에서 `wt-new` 는 에이전트를 Orca 채팅(기본 Claude Opus 5.5)으로 띄우고, `wt-done` 은 `orca worktree rm` 으로 workspace 를 지운다. Orca 는 초안을 받지 못하므로 이슈 주소는 workspace 의 참조로 붙인다. 어느 환경도 아니면 그 사실을 알리고 중단한다.
 
 ```
 /herdr-wt:wt-new MGR-135
