@@ -31,7 +31,7 @@ F="$HOME/.config/herdr-core/templates/wt-claude-opus1m.md"
 [ -e "$F" ] || { mkdir -p "${F%/*}" && cat > "$F"; } <<'EOF'
 ---
 name: wt-claude-opus1m
-description: herdr-wt 가 쓴다 — 첫 지시를 입력칸에 넣되 제출하지 않는다(제출 키 End)
+description: wt 가 쓴다 — 첫 지시를 입력칸에 넣되 제출하지 않는다(제출 키 End)
 command: CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --model 'opus[1m]'
 submit: end
 ---

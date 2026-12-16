@@ -1,6 +1,6 @@
 # sichiro — Claude Code 플러그인 마켓플레이스
 
-개인 Claude Code 플러그인 모음이다. `herdr-wt` · `harness` · `step` · `todo` 넷을 담는다.
+개인 Claude Code 플러그인 모음이다. `wt` · `harness` · `step` · `todo` 넷을 담는다.
 
 ## 설치
 
@@ -8,13 +8,13 @@ Claude Code 안에서 마켓플레이스를 추가한 뒤 쓸 플러그인을 �
 
 ```
 /plugin marketplace add sichiro/claude-plugins
-/plugin install herdr-wt@sichiro
+/plugin install wt@sichiro
 /plugin install harness@sichiro
 /plugin install step@sichiro
 /plugin install todo@sichiro
 ```
 
-## herdr-wt
+## wt
 
 이슈 하나의 작업 자리를 준비하고, 끝난 작업을 정리하는 스킬 두 개다.
 
@@ -24,22 +24,22 @@ Claude Code 안에서 마켓플레이스를 추가한 뒤 쓸 플러그인을 �
 두 스킬은 herdr TUI(`HERDR_ENV=1`), Herdr 앱(`HC_TERMINAL_ID` 가 있음), Orca(`ORCA_CLI_COMMAND` 가 있음)에서 동작한다. 환경마다 명령이 달라 각 스킬의 `reference/herdr-tui.md` · `reference/herdr-app.md` · `reference/orca.md` 중 판정된 하나만 읽는다. Orca 에서 `wt-new` 는 에이전트를 Orca 채팅(기본 Claude Opus 5.5)으로 띄우고, `wt-done` 은 `orca worktree rm` 으로 workspace 를 지운다. Orca 는 초안을 받지 못하므로 이슈 주소는 workspace 의 참조로 붙인다. 어느 환경도 아니면 그 사실을 알리고 중단한다.
 
 ```
-/herdr-wt:wt-new MGR-135
-/herdr-wt:wt-new 42 --kind codex 옮겨줘
-/herdr-wt:wt-new 42 --prompt
-/herdr-wt:wt-done
-/herdr-wt:wt-done --auto
-/herdr-wt:wt-done --keep --auto
+/wt:wt-new MGR-135
+/wt:wt-new 42 --kind codex 옮겨줘
+/wt:wt-new 42 --prompt
+/wt:wt-done
+/wt:wt-done --auto
+/wt:wt-done --keep --auto
 ```
 
 ## 저장소 지침 — `.claude/wt.md`
 
 각 저장소가 `.claude/wt.md` 로 자기 값을 정한다. base 브랜치, 브랜치 종류, 이슈 트래커(Jira·GitHub Issues) 연동, 결과 코멘트에 담을 것, 에이전트 정책, 첫 지시에 채울 값(리뷰 행·검증·끝맺음)이 여기 온다. 스킬은 시작할 때 이 파일을 읽고 각 단계에서 관련 지시를 따른다.
 
-`plugins/herdr-wt/examples/wt.md` 를 복사해 시작한다. 자유형 마크다운이므로 필요한 절만 남긴다.
+`plugins/wt/examples/wt.md` 를 복사해 시작한다. 자유형 마크다운이므로 필요한 절만 남긴다.
 
 ```
-cp plugins/herdr-wt/examples/wt.md <저장소>/.claude/wt.md
+cp plugins/wt/examples/wt.md <저장소>/.claude/wt.md
 ```
 
 지침은 단계를 더하거나 값을 정할 뿐, 단계의 순서와 승인·재확인 지점은 바꾸지 못한다. 파일이 없으면 base 는 `develop`, 이슈 트래커는 없는 것으로 진행한다.
