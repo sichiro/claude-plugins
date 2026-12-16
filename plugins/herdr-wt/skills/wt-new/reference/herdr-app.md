@@ -32,14 +32,16 @@ F="$HOME/.config/herdr-core/templates/wt-claude-opus1m.md"
 ---
 name: wt-claude-opus1m
 description: herdr-wt 가 쓴다 — 첫 지시를 입력칸에 넣되 제출하지 않는다(제출 키 End)
-command: claude --model 'opus[1m]'
+command: CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude --model 'opus[1m]'
 submit: end
 ---
 EOF
 hc templates
 ```
 
-- 이미 있으면 덮어쓰지 않는다. `hc templates` 의 `command` 가 원하는 명령과 다르면 멈추고 묻는다
+- claude 템플릿의 `command` 는 `CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` 을 앞에 붙인다(SKILL 의 「claude 로 띄울 때」). hc 가 `command` 를 `sh -c` 로 실행하므로 접두 대입이 그대로 적용된다 — 붙여도 `status.app` 은 `claude-code` 로 잡히고 초안은 제출되지 않고 남는다(Claude Code 2.1.337 에서 쟀다)
+- 저장소 지침이 이 변수를 끄면 이름 끝에 `-nocm` 을 붙인 별도 템플릿을 쓴다
+- 이미 있으면 덮어쓰지 않는다. `hc templates` 의 `command` 가 원하는 명령과 다르면 멈추고 묻는다 — 이 변수가 빠진 옛 템플릿도 여기에 걸린다
 - codex 는 `command: codex --yolo` 로 같은 형태의 템플릿을 둔다. codex 에서 `submit: end` 가 제출하지 않는지는 재지 않았다 — 첫 사용 때 입력칸을 읽어 확인한다
 
 **2. space 와 함께 띄운다.**

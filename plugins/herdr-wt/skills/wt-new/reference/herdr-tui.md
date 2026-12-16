@@ -19,6 +19,7 @@ herdr worktree create --cwd <메인 체크아웃> --branch <브랜치> --base <b
 herdr agent start <에이전트 이름> --kind <kind> --pane <root pane> [-- <에이전트 인자>…]
 ```
 
+- claude 는 `agent start` 앞에 `herdr pane run <root pane> export CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1` 을 실행한다(SKILL 의 「claude 로 띄울 때」) — `agent start` 는 `--` 뒤 인자만 넘기고 환경변수를 받지 않으므로, 그 pane 의 shell 에 미리 설정한다. 이 판에서 재지 않았다(herdr TUI 밖에서 작성했다). 첫 사용 때 시작 배너에 Code Mode 표시가 있는지 확인하고, 없으면 그 사실을 보고한다
 - 모델은 `-- --model <값>` 으로 넘긴다. 대괄호가 든 값(`opus[1m]`)은 zsh 글롭이라 작은따옴표로 감싼다
 - **프롬프트에 이미 있는 shell pane** 을 요구한다. `worktree create` 직후에 바로 부르면 `agent_pane_busy` 로 실패할 수 있다 — `herdr pane list` 로 확인하고 다시 실행한다
 - 시작 배너는 `herdr agent read <에이전트 이름> --source visible` 로 읽는다
