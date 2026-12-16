@@ -10,17 +10,18 @@
 
 ```
 git -C "<메인 체크아웃>" fetch origin "<base>"
-orca worktree create --repo path:"<메인 체크아웃>" --name "<브랜치 슬러그>" \
+orca worktree create --repo path:"<메인 체크아웃>" --name "<workspace 이름>" \
   --branch "<브랜치>" --base-branch "origin/<base>" --no-parent \
   [--reference <이슈 주소 또는 Jira 키> ...] \
   --agent claude --surface chat --model claude-opus-5-5 \
   [--prompt "<지시>"] [--activate] --json
 ```
 
-- `--branch` 를 빼지 않는다. 빼면 Orca 가 설정된 접두어(`<사용자>/`)를 붙인 이름을 만든다. 이미 있는 이름이면 Orca 가 숫자를 덧붙이므로, 만든 뒤 응답의 브랜치명을 읽는다
+- `--branch` 를 빼지 않는다. 빼면 Orca 가 설정된 접두어(`<사용자>/`)를 붙인 이름을 만든다
 - Orca 는 새 브랜치에 upstream 을 잡지 않는다(1.4.311 에서 쟀다). 추적은 첫 `push -u` 가 제 이름으로 잡는다
 - `--base-branch` 를 빼지 않는다. 빼면 Orca 의 「repo default base」를 따른다
-- `--name` 은 workspace 이름이자 폴더 이름이다. 브랜치명의 영숫자·`.`·`_`·`-` 밖 문자를 `-` 로 바꿔 짓는다(`fix/mgr135-x` → `fix-mgr135-x`)
+- `--name` 은 사이드바에 보이는 workspace 이름이자 폴더 이름이다. 브랜치명에서 `<종류>/` 를 떼고 짓는다(`fix/mgr135-x` → `mgr135-x`). 종류까지 붙이면 이름이 길어져 사이드바에서 주제어가 잘린다. 남은 글자 중 영숫자·`.`·`_`·`-` 밖 문자는 `-` 로 바꾼다
+- 같은 이름의 workspace 가 이미 있으면 Orca 가 폴더와 **브랜치 이름 둘 다** 끝에 `-2` 를 붙인다(1.4.311 에서 `fix/x` 다음 `feature/x` 를 만들자 `feature/x-2` 가 됐다). 그래서 브랜치명과 경로는 지은 값을 쓰지 않고 응답에서 읽는다
 - `--no-parent` 는 Orca 의 계보만 끊는다. git base 는 고르지 않는다. 이슈 작업은 지금 workspace 의 자식이 아니므로 붙인다
 - 이슈 주소는 `--reference` 로 붙인다. 이슈가 여럿이면 되풀이한다. Jira 키만 넘길 때 사이트가 여럿이면 `--reference-site` 를 함께 준다
 - `--activate` 는 `옮겨줘` 일 때만 붙인다. 사용자의 화면을 새 workspace 로 옮긴다
