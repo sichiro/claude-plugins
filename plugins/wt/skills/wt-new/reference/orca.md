@@ -13,7 +13,7 @@ git -C "<메인 체크아웃>" fetch origin "<base>"
 orca worktree create --repo path:"<메인 체크아웃>" --name "<workspace 이름>" \
   --branch "<브랜치>" --base-branch "origin/<base>" --no-parent \
   [--reference <이슈 주소 또는 Jira 키> ...] \
-  --agent claude --surface chat --model claude-opus-5-5 \
+  --agent claude --surface chat --model opus \
   [--prompt "<지시>"] [--activate] --json
 ```
 
@@ -44,12 +44,19 @@ orca worktree create --repo path:"<메인 체크아웃>" --name "<workspace 이�
 
    ```
    orca agent launch --worktree id:"<workspace id>" --agent claude --surface chat \
-     --model claude-opus-5-5 [--prompt "<지시>"] [--focus] --json
+     --model opus [--prompt "<지시>"] [--focus] --json
    ```
 
 ## 에이전트 띄우기 — 채팅으로 띄운다
 
-- 기본은 `--agent claude --surface chat --model claude-opus-5-5`(Opus 5.5)다. 저장소 지침에 모델이 있으면 그 값을 쓴다. `--kind codex` 면 `--agent codex` 로 띄우고 `--model` 은 지침에 있을 때만 준다
+- 기본은 `--agent claude --surface chat --model opus` 다. 저장소 지침에 모델이 있으면 그 값을 쓴다. `--kind codex` 면 `--agent codex` 로 띄우고 `--model` 은 지침에 있을 때만 준다
+- 모델은 버전 번호가 아니라 별칭(`opus`)으로 적는다. 번호를 적으면 새 버전이 나와도 옛 버전으로 뜬다. 특정 버전이 필요한 저장소만 지침에 번호를 적는다
+- 별칭으로 띄웠으면 그 별칭이 가리키는 버전을 읽어 9단계에서 보고한다. `agent show` 와 `agent read` 에는 모델이 나오지 않는다(1.4.317 에서 확인했다)
+
+  ```
+  orca agent models --agent claude --json | jq -r '.result.models[] | select(.id == "opus") | .resolvedModel'
+  ```
+
 - `--surface chat` 을 빼지 않는다. 빼면 Orca 앱 설정의 Chat | CLI 선택을 따라 터미널로 열릴 수 있다
 - 결과는 `worktree create` 면 `result.launch`, `agent launch` 면 `result` 아래에 있다. 그 아래 `outcome.kind` 가 `structured` 면 채팅이고, `terminal` 이면 터미널로 떨어진 것이다. 터미널로 떨어졌으면 `receipt.detail` 의 이유를 9단계에서 보고한다
 - Orca 가 그 에이전트를 채팅으로 열 수 없다고 미리 판정하면 시작 전에 `--surface chat` 을 거부한다. 그때는 같은 명령을 `--surface terminal` 로 다시 실행하고 9단계에서 그 사실을 보고한다. 다시 실행하기 전에 `orca worktree show --worktree path:"<경로>" --json` 으로 workspace 가 만들어졌는지 보고, 있으면 `agent launch` 로 띄운다
