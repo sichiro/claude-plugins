@@ -1,7 +1,7 @@
 {
   "name": "wt",
   "description": "worktree 기반 이슈 작업 준비·마감 — herdr TUI · Herdr 앱(hc) · Orca. 저장소별 지침은 .claude/wt.md 에서 읽는다",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "junghosuh"
   }
